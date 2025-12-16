@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción SSRO | SEDES</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#fdf2f4',
+                            100: '#fde3e6',
+                            600: '#d61f3d', // Rojo SEDES vibrante
+                            800: '#9e1c32', // Rojo SEDES oscuro
+                            900: '#84192b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .input-modern {
+            transition: all 0.3s ease;
+        }
+        .input-modern:focus {
+            box-shadow: 0 4px 20px rgba(214, 31, 61, 0.15);
+            border-color: #d61f3d;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4 lg:p-6">
+
+    <div class="max-w-6xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row h-auto min-h-[600px]">
+        
+        <div class="md:w-1/3 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-x-1/2 -translate-y-1/2 blur-2xl"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-black opacity-10 rounded-full translate-x-1/3 translate-y-1/3 blur-2xl"></div>
+            
+            <div class="relative z-10 w-full flex flex-col items-center h-full justify-center">
+                
+                <div class="bg-white p-4 rounded-2xl shadow-xl mb-6 transform hover:scale-105 transition-transform duration-500">
+                    <img src="logo.png" alt="Logo Institucional" class="w-24 h-24 object-contain">
+                </div>
+
+                <h1 class="text-white text-3xl font-bold tracking-tight mb-2">SEDES LA PAZ</h1>
+                <div class="h-1 w-12 bg-brand-600 rounded-full mb-4"></div>
+                <p class="text-brand-100 text-sm font-light uppercase tracking-widest mb-8">REGISTRO SSRO</p>
+
+                <div class="bg-white/10 rounded-xl p-4 backdrop-blur-sm w-full border border-white/10 text-left">
+                    <p class="text-white text-xs leading-relaxed opacity-90">
+                        <i class="fas fa-info-circle mr-2"></i> 
+                        Bienvenido al sistema de registro oficial SSRO. Asegúrese de tener sus documentos a la mano.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-4 text-brand-100/40 text-[10px]">
+                Sistema de Registro v2.5
+            </div>
+        </div>
+
+        <div class="md:w-2/3 p-8 lg:p-12 relative">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                Datos del Postulante
+                <span class="ml-auto text-xs font-normal text-gray-400 bg-gray-100 px-2 py-1 rounded">Gestión 2025</span>
+            </h2>
+
+            <form id="registroForm" class="space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Cédula de Identidad</label>
+                        <input type="text" name="numero_ci" required 
+                            class="input-modern w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-700 outline-none placeholder-gray-400" placeholder="Ej: 8456123">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Matrícula Universitaria</label>
+                        <input type="text" name="nro_matricula" required 
+                            class="input-modern w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-700 outline-none placeholder-gray-400" placeholder="Ej: MED-001-2025">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Nombres Completos</label>
+                    <input type="text" name="nombres" required 
+                        class="input-modern w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-700 outline-none" placeholder="Ingrese sus nombres">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Apellido Paterno</label>
+                        <input type="text" name="apellido_paterno" required 
+                            class="input-modern w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-700 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Apellido Materno</label>
+                        <input type="text" name="apellido_materno" 
+                            class="input-modern w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-700 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Carrera a Postular</label>
+                    <div class="relative">
+                        <select name="carrera" required 
+                            class="input-modern w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-700 outline-none appearance-none cursor-pointer">
+                            <option value="" disabled selected>Seleccione carrera...</option>
+                            <option value="MEDICINA">MEDICINA</option>
+                            <option value="ENFERMERIA">ENFERMERÍA</option>
+                            <option value="ODONTOLOGIA">ODONTOLOGÍA</option>
+                        </select>
+                        <div class="absolute right-4 top-4 pointer-events-none text-gray-400">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" id="btnSubmit" 
+                        class="w-full bg-brand-600 hover:bg-brand-800 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-brand-600/40 transition-all duration-300 flex justify-center items-center gap-2 group">
+                        <span id="btnText">REGISTRAR INSCRIPCIÓN</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        <svg id="loader" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+   <script>
+    document.getElementById('registroForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const form = this;
+        // Obtenemos los datos del formulario
+        const data = Object.fromEntries(new FormData(form).entries());
+
+        // Preparamos el Apellido Materno (si está vacío, mostramos un guion o texto visual)
+        const maternoDisplay = data.apellido_materno.trim() !== "" ? data.apellido_materno : '<span class="text-gray-300 italic">No indicado</span>';
+
+        // Diseñamos el HTML del SweetAlert (Estilo Ficha Técnica)
+        const htmlConfirmation = `
+            <div class="text-left bg-gray-50 p-5 rounded-xl border border-gray-200 shadow-inner">
+                
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-white p-3 rounded-lg border border-gray-200 shadow-sm">
+                        <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1"><i class="fa-solid fa-id-card mr-1"></i> C.I.</span>
+                        <span class="block text-gray-800 font-semibold text-base">${data.numero_ci}</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-gray-200 shadow-sm">
+                        <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1"><i class="fa-solid fa-graduation-cap mr-1"></i> Matrícula</span>
+                        <span class="block text-gray-800 font-semibold text-base">${data.nro_matricula}</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm mb-4">
+                    <h3 class="text-xs font-bold text-brand-800 uppercase border-b pb-2 mb-2 border-gray-100">Datos Personales</h3>
+                    
+                    <div class="grid grid-cols-1 gap-2">
+                        <div class="flex justify-between border-b border-gray-50 pb-1">
+                            <span class="text-xs text-gray-500">Nombres:</span>
+                            <span class="text-sm font-medium text-gray-800 text-right">${data.nombres}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-gray-50 pb-1">
+                            <span class="text-xs text-gray-500">Apellido Paterno:</span>
+                            <span class="text-sm font-medium text-gray-800 text-right">${data.apellido_paterno}</span>
+                        </div>
+                        <div class="flex justify-between pt-1">
+                            <span class="text-xs text-gray-500">Apellido Materno:</span>
+                            <span class="text-sm font-medium text-gray-800 text-right">${maternoDisplay}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-50 p-3 rounded-lg border border-brand-100 text-center">
+                    <span class="block text-[10px] font-bold text-brand-800 uppercase mb-1">Postulando a la carrera de:</span>
+                    <span class="block text-xl font-extrabold text-brand-600 tracking-wide">${data.carrera}</span>
+                </div>
+
+            </div>
+            <p class="mt-4 text-xs text-gray-500 text-center">Por favor, revise atentamente. Estos datos irán al PDF oficial.</p>
+        `;
+
+        // Lanzamos el SweetAlert
+        Swal.fire({
+            title: '<span class="text-brand-900 text-xl font-bold">Verificar Inscripción</span>',
+            html: htmlConfirmation,
+            icon: null, // Quitamos el icono predeterminado para usar nuestro diseño limpio
+            showCancelButton: true,
+            confirmButtonColor: '#d61f3d',
+            cancelButtonColor: '#9ca3af',
+            confirmButtonText: '<i class="fa-solid fa-check mr-2"></i>Todo Correcto, Enviar',
+            cancelButtonText: 'Corregir Datos',
+            reverseButtons: true,
+            focusConfirm: false,
+            customClass: {
+                popup: 'rounded-2xl'
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                procesarRegistro(data, form);
+            }
+        });
+    });
+
+    // Función de envío (Se mantiene igual, solo cambia el texto del loader para feedback visual)
+    function procesarRegistro(data, formElement) {
+        const btn = document.getElementById('btnSubmit');
+        const btnText = document.getElementById('btnText');
+        const loader = document.getElementById('loader');
+        
+        // UI Loading
+        btn.disabled = true;
+        btn.classList.add('opacity-75', 'cursor-not-allowed');
+        btnText.textContent = "GENERANDO FICHA..."; // Feedback más preciso
+        loader.classList.remove('hidden');
+
+        fetch('registro.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(resp => {
+            if(resp.status === 'success') {
+                // Generar PDF
+                const pdfForm = document.createElement('form');
+                pdfForm.method = 'POST';
+                pdfForm.action = 'generar_pdf.php';
+                pdfForm.target = '_blank';
+                
+                for (const k in data) {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = k;
+                    input.value = data[k];
+                    pdfForm.appendChild(input);
+                }
+                document.body.appendChild(pdfForm);
+                pdfForm.submit();
+                document.body.removeChild(pdfForm);
+
+                // Alerta Final
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Inscripción Completada!',
+                    text: 'Su PDF se ha descargado. Guárdelo como constancia.',
+                    confirmButtonColor: '#d61f3d',
+                    confirmButtonText: 'Finalizar'
+                });
+                formElement.reset();
+            } else {
+                throw new Error('Error en el servidor');
+            }
+        })
+        .catch(err => {
+            Swal.fire('Error', 'No se pudo conectar con el servidor', 'error');
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            btnText.textContent = "REGISTRAR INSCRIPCIÓN";
+            loader.classList.add('hidden');
+        });
+    }
+</script>
